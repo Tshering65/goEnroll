@@ -62,6 +62,7 @@ func UpdateCourse(w http.ResponseWriter, r *http.Request) {
 		httpResp.RespondWithError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+	c.CID = cid
 
 	httpResp.RespondWithJSON(w, http.StatusOK, c)
 }

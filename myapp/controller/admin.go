@@ -50,7 +50,7 @@ func Login(w http.ResponseWriter, r *http.Request) {
 	}
 	http.SetCookie(w, &cookie)
 
-	httpResp.RespondWithJSON(w, http.StatusOK, map[string]string{"message": "success"})
+	httpResp.RespondWithJSON(w, http.StatusOK, map[string]string{"message": "login success"})
 }
 
 func Logout(w http.ResponseWriter, r *http.Request) {
@@ -82,6 +82,5 @@ func VerifyCookie(w http.ResponseWriter, r *http.Request) bool {
 		httpResp.RespondWithError(w, http.StatusUnauthorized, "cookie does not match")
 		return false
 	}
-
 	return true
 }

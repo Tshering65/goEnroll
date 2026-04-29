@@ -25,6 +25,8 @@ func (c *Course) Read() error {
 
 func (c *Course) Update(id string) error {
 	_, err := postgres.Db.Exec(queryUpdateCourse, id, c.CourseName)
+	c.CID = id
+
 	return err
 }
 

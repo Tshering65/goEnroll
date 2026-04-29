@@ -13,9 +13,9 @@ import (
 
 func AddStudent(w http.ResponseWriter, r *http.Request) {
 	// validate cookies
-	if !VerifyCookie(w, r) {
-		return
-	}
+	// if !VerifyCookie(w, r) {
+	// 	return
+	// }
 
 	var stud model.Student
 	decoder := json.NewDecoder(r.Body)

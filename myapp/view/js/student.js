@@ -7,7 +7,7 @@ window.addEventListener ("load",function() {
 
 function addStudent(){
     var data = getFormData();
-    fetch('/students/add', {
+    fetch('/student/add', {
         method: "POST",
         body: JSON.stringify(data),
         headers: {"Content-type": "application/json; charset=UTF-8"}

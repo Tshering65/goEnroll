@@ -13,7 +13,7 @@ func InitializeRoutes() {
 	router := mux.NewRouter()
 
 	// Student routes
-	router.HandleFunc("/students/add", controller.AddStudent).Methods("POST")
+	router.HandleFunc("/student/add", controller.AddStudent).Methods("POST")
 	router.HandleFunc("/student/{sid}", controller.GetStud).Methods("GET")
 	router.HandleFunc("/student/{sid}", controller.UpdateStud).Methods("PUT")
 	router.HandleFunc("/student/{sid}", controller.DeleteStud).Methods("DELETE")
@@ -35,6 +35,7 @@ func InitializeRoutes() {
 	router.HandleFunc("/enroll/{sid}/{cid}", controller.Enroll).Methods("POST")
 	router.HandleFunc("/enroll/{sid}/{cid}", controller.DeleteEnroll).Methods("DELETE")
 	router.HandleFunc("/enrolls", controller.GetEnrolls).Methods("GET")
+	router.HandleFunc("/enroll", controller.Enroll).Methods("POST")
 
 	// Serve static files
 	fhandler := http.FileServer(http.Dir("./view"))
