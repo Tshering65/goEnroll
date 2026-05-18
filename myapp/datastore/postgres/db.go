@@ -9,11 +9,11 @@ import (
 )
 
 const (
-	postgres_host     = "db"
+	postgres_host     = "dpg-d7ooc258nd3s739kp0t0-a.singapore-postgres.render.com"
 	postgres_port     = "5432"
-	postgres_user     = "postgres"
-	postgres_password = "postgres"
-	postgres_dbname   = "my_db"
+	postgres_user     = "postgres_admin"
+	postgres_password = "NIqanSwSd5k0CqvFrUkhFsgerjhHZhaj"
+	postgres_dbname   = "my_db_9j9w"
 )
 
 var Db *sql.DB

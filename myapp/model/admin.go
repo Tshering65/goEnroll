@@ -3,18 +3,23 @@ package model
 import "myapp/datastore/postgres"
 
 type Admin struct {
-	FirstName string
-	LastName  string
-	Email     string
-	Password  string
+	FirstName string `json:"firstname"`
+	LastName  string `json:"lastname"`
+	Email     string `json:"email"`
+	Password  string `json:"password"`
 }
 
 const queryInsertAdmin = "INSERT INTO admin(firstname, lastname, email, password) VALUES($1, $2, $3, $4) RETURNING email;"
 const queryGetAdmin = "SELECT email, password FROM admin WHERE email=$1 and password=$2;"
 
 func (adm *Admin) Create() error {
-	row := postgres.Db.QueryRow(queryInsertAdmin, adm.FirstName, adm.LastName, adm.Email, adm.Password)
-	err := row.Scan(&adm.Email)
+	_, err := postgres.Db.Exec(
+		queryInsertAdmin,
+		adm.FirstName,
+		adm.LastName,
+		adm.Email,
+		adm.Password,
+	)
 	return err
 }
 

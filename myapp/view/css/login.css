@@ -39,22 +39,29 @@ form label {
     font-size: 18px;
 }
   
-form input {
+/* Text inputs only */
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
     width: 100%;
     padding: 7px;
-    border: none;
     border: 1px solid gray;
     border-radius: 6px;
     outline: none;
-}input[type="button"] {
+}
+
+/* Submit button */
+form input[type="submit"] {
     width: 100px;
-    height: 35px;
+    height: 30px;
     margin-top: 20px;
     margin-left: 100px;
     border: none;
     background-color: rgb(10, 10, 69);
     color: white;
     font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
 }
 p {
     text-align: center;

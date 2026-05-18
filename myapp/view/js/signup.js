@@ -1,17 +1,21 @@
-function signUp(){
-    // data to be sent to the POST request
-    var _data = {
-        firstname : document.getElementById("fname").value,
-        lastname : document.getElementById("lname").value,
-        email : document.getElementById("email").value,
-        password : document.getElementById("pw1").value,
-        pw : document.getElementById("pw2").value
+function signUp() {
+    var password = document.getElementById("pw1").value;
+    var confirmPassword = document.getElementById("pw2").value;
+
+    console.log("Password:", password);
+    console.log("Confirm:", confirmPassword);
+
+    if (password !== confirmPassword) {
+        alert("PASSWORD doesn't match!");
+        return;
     }
 
-    if (_data.password !== _data.pw) {
-        alert("PASSWORD doesn't match!")
-    return
-    }
+    var _data = {
+        firstname: document.getElementById("fname").value,
+        lastname: document.getElementById("lname").value,
+        email: document.getElementById("email").value,
+        password: password
+    };
 
     fetch('/signup', {
         method: "POST",
@@ -20,8 +24,7 @@ function signUp(){
     })
     .then(response => {
         if (response.status == 201) {
-            // console.log("logged in")
-            window.open("login.html", "_self")
+            window.open("login.html", "_self");
         }
     });
 }

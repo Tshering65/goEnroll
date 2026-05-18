@@ -11,7 +11,7 @@
   <body>
     <div class="signup-box">
       <h1>Sign Up</h1>
-      <form>
+      <form onsubmit="event.preventDefault(); signUp();">
         <label>First Name</label>
         <input type="text" id ="fname" placeholder="" required/>
         <label>Last Name</label>
@@ -22,7 +22,7 @@
         <input type="password" id="pw1" placeholder="" required/>
         <label>Confirm Password</label>
         <input type="password" id="pw2" placeholder="" required/>
-        <input type="button" onclick="signUp()" value="Submit" />
+        <input type="submit" value="Submit"/>
     </form>
     </div>
     <p class="para-2">
